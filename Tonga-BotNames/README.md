@@ -3,6 +3,8 @@
 **简体中文** | [English](README.en.md)
 
 TONGA 独立插件：为 bot 提供**三档名字池**（原版 WW2 英文 / 中文 clean / 中文 NSFW）。
+
+> **AI 辅助声明**：代码由 AI 编程助手辅助实现，设计与测试由作者负责。
 可独立安装/卸载，不读写任何 Tonga-Bots 文件；不装它时基础 mod 保持原版名字生成器。
 
 **依赖：** 带 `Server\Addons.lua` 钩子层的 `Tonga-Bots`（`Version 0.1.1-hooks` 及以上：原版 12-17 + 本仓库
@@ -47,7 +49,7 @@ TONGA 独立插件：为 bot 提供**三档名字池**（原版 WW2 英文 / 中
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | 原版 WW2 英文名权重（`0` = 关闭） |
 | `BotNameWeightClean` | `1` | `data\bot_names_clean.txt` 权重 |
-| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭） |
+| `BotNameWeightNsfw` | `0` | ⚠️ `data\bot_names_nsfw.txt` 权重（默认关闭，**强烈建议继续保持关闭**）：调大后「成人向」整活名字会刷进全服公屏，管理员的举报邮件马上到。开之前先想好怎么跟服主解释；后果自负，概不负责。 |
 | `BotNameMaxBytes` | `0` | 单个名字最大字节数，`0` = 不限。基础 mod 会再拼 `NamePrefix`（默认 `"[BOT] "` 6 字节），`CreatePlayer` 实测最长 36 字节，故默认前缀下名字本体建议不超过 30 字节 |
 
 ## 聊天命令

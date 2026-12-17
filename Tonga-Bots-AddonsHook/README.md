@@ -5,6 +5,8 @@
 给**原版 Tonga-Bots（2026-12-17 快照）** 加一层极薄的 `Server\Addons.lua` 钩子，使本仓库两个独立插件
 `Tonga-BotNames` 与 `Tonga-TankGuards` 生效。
 
+> **AI 辅助声明**：代码由 AI 编程助手辅助实现，设计与测试由作者负责。
+
 - 基线：原版 `Tonga-Bots` 2026-12-17（`Tonga-Bots-main (1).zip` 快照，72 个 Lua）。
 - 只改 4 个文件 + `plugin.json`，**不包含任何玩法改动**（没有俯冲/神风、坦克弹药脱战、lane 等）。
 - 其余 68 个原版 Lua 一字未动（72 原版 + 新增 `Addons.lua` = 73 Lua）。

@@ -6,6 +6,8 @@ Standalone TONGA plugin: **four vehicle guards** (wreck mark after 3 stuck-bail 
 for 60 s, player-only special/summon tanks, vehicle reserve for humans). It never reads or edits Tonga-Bots files;
 without it the base mod keeps vanilla behaviour.
 
+> **AI assistance notice**: code implemented with the help of an AI coding assistant; design and testing by the author.
+
 **Requires:** a `Tonga-Bots` plugin with the `Server\Addons.lua` hook layer (`Version 0.1.1-hooks` or newer:
 vanilla 12-17 + this repository's `Tonga-Bots-AddonsHook` overlay). Without the hook layer the plugin loads but
 has no effect.

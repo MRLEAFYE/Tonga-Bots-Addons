@@ -9,6 +9,8 @@
 - 已包含：**钩子覆盖补丁** + **Tonga-BotNames**（三档名字池）+ **Tonga-TankGuards**（载具保护四项）。
 - 两个插件通过 TONGA 的跨插件 `Events` 总线与基础 mod 通信；不装任何插件时，基础 mod 就是原版行为。
 
+> **AI 辅助声明**：本项目的代码由 AI 编程助手辅助实现，设计与测试由作者负责。
+
 ---
 
 ## 仓库目录
@@ -120,7 +122,7 @@
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | 原版 WW2 英文名字的权重（0 = 关闭） |
 | `BotNameWeightClean` | `1` | `data\bot_names_clean.txt` 权重 |
-| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭） |
+| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭，请继续保持关闭——调大后举报邮件会比你击杀数涨得还快，后果自负） |
 | `BotNameMaxBytes` | `0` | 单名最大字节数，0 = 不限；注意基础 mod 会再加 `NamePrefix`（默认 `"[BOT] "` 6 字节），`CreatePlayer` 实测 36 字节上限 |
 
 ### 聊天命令
@@ -223,3 +225,12 @@
 - **上游衍生文件**（`Tonga-Bots-AddonsHook/` 里的 `BotNames.lua`、`Movement/Driving.lua`、`TankDeploys.lua` 是基于原版 Tonga-Bots 12-17 的完整文件修改版）**不受 MIT 覆盖**，按 MARNE / TONGA 上游条款使用。完整边界与上游链接见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 本仓库为非官方社区作品，不含游戏资产，与 EA / DICE / MARNE / TONGA 无关联、无背书。
 - 每个 zip 都自带 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`；`dist/*.zip` 与对应文件夹内容一致（可直接发给朋友解压使用）。
+
+---
+
+## 鸣谢
+
+- 感谢原作者辛苦做出 Tonga-Bots 这个 mod——没有它，就没有这一切。
+- 感谢各位网友贡献的神人 ID，让每局战斗都充满欢声笑语。
+- 感谢被我打死过这么多次的 BOT——你们倒下的身影，是本插件所有改进的动力。
+- 感谢陪我 slave coding 这么多天的 AI——需求改了又改，你一句怨言都没有。

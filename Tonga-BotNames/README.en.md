@@ -3,6 +3,8 @@
 [简体中文](README.md) | **English**
 
 Standalone TONGA plugin: **three-tier bot name pools** (original WW2 English / Chinese clean / Chinese NSFW).
+
+> **AI assistance notice**: code implemented with the help of an AI coding assistant; design and testing by the author.
 It can be installed and removed independently and never reads or edits Tonga-Bots files; without it the base mod
 keeps its original name generator.
 
@@ -54,7 +56,7 @@ Uninstall: remove the `Tonga-BotNames` line from `modlist.txt` and delete the fo
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | weight of the base mod's WW2 English names (`0` = off) |
 | `BotNameWeightClean` | `1` | weight of `data\bot_names_clean.txt` |
-| `BotNameWeightNsfw` | `0` | weight of `data\bot_names_nsfw.txt` (off by default) |
+| `BotNameWeightNsfw` | `0` | ⚠️ weight of `data\bot_names_nsfw.txt` (off by default, **please keep it that way**): turn this up and "adult" joke names will flood the server chat, and the admin's report inbox will flood right back. Think twice before enabling — you'll have some explaining to do. You have been warned. |
 | `BotNameMaxBytes` | `0` | max bytes per name, `0` = no limit. The base mod prepends `NamePrefix` (`"[BOT] "` = 6 bytes by default); `CreatePlayer` accepts up to 36 bytes total (measured), so keeping names ≤ 30 bytes is safe with the default prefix |
 
 ## Chat commands

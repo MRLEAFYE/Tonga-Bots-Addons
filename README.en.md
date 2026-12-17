@@ -12,6 +12,9 @@ A very thin hook overlay is applied on top of the unmodified Tonga-Bots, then tw
 - Both plugins talk to the base mod over TONGA's cross-plugin `Events` bus. With no plugins installed the base
   behaves exactly like vanilla Tonga-Bots.
 
+> **AI assistance notice**: the code of this project was implemented with the help of an AI coding assistant;
+> design and testing are the author's responsibility.
+
 ---
 
 ## Repository layout
@@ -132,7 +135,7 @@ Each newly created bot rolls a tier by weight:
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | weight of the base mod's original WW2 names (`0` = off) |
 | `BotNameWeightClean` | `1` | weight of `data\bot_names_clean.txt` |
-| `BotNameWeightNsfw` | `0` | weight of `data\bot_names_nsfw.txt` (off by default) |
+| `BotNameWeightNsfw` | `0` | weight of `data\bot_names_nsfw.txt` (off by default — please leave it off; turn it up and the report emails will outpace your kill count. You've been warned) |
 | `BotNameMaxBytes` | `0` | max bytes per name, `0` = no limit. The base mod prepends `NamePrefix` (`"[BOT] "` = 6 bytes by default); `CreatePlayer` accepts up to 36 bytes in total (measured) |
 
 ### Chat commands
@@ -252,3 +255,12 @@ Every payload is a plain Lua table (strings / numbers / booleans / tables only),
   EA / DICE / MARNE / TONGA.
 - Every zip bundles `LICENSE` and `THIRD_PARTY_NOTICES.md`; the zips under `dist/` match the corresponding folders
   (ready to extract and hand out).
+
+---
+
+## Acknowledgements
+
+- Thanks to the original author for all the hard work on Tonga-Bots — none of this would exist without it.
+- Thanks to the community for the legendary player names that make every round a good laugh.
+- Thanks to all the BOTs I've gunned down so many times — your corpses are the motivation behind every fix here.
+- Thanks to the AI that put up with days of slave coding — requirements changed again and again, and you never complained.

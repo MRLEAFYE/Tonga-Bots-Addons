@@ -5,6 +5,8 @@
 Adds a very thin `Server\Addons.lua` hook layer to **vanilla Tonga-Bots (2026-12-17 snapshot)** so the two
 standalone plugins in this repository, `Tonga-BotNames` and `Tonga-TankGuards`, can work.
 
+> **AI assistance notice**: code implemented with the help of an AI coding assistant; design and testing by the author.
+
 - Baseline: vanilla `Tonga-Bots` 2026-12-17 (`Tonga-Bots-main (1).zip` snapshot, 72 Lua files).
 - Only 4 files + `plugin.json` are touched; **no gameplay logic is changed** (no dive/kamikaze, tank ammo retreat,
   lane weights, etc.).
