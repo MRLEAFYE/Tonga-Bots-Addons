@@ -67,7 +67,7 @@ Inside `dist/`:
 On a healthy install the TONGA log (`%APPDATA%\TONGA\logs\` or the server log) shows:
 
 ```
-[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=1 | maxBytes=off
+[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=0 | maxBytes=off
 [TankGuards] loaded: wreck after 3 bail(s)/600 s, driver lock 60 s, reserve=1 (humans>=2), 10 special pattern(s), poll 0.25 s
 [ADDONS] Tonga-BotNames connected: queued 256 name slot(s)
 [ADDONS] Tonga-TankGuards connected: 0 wreck(s), 0 driver lock(s), 10 special pattern(s), reserve=1, reserved=false
@@ -110,7 +110,7 @@ Each newly created bot rolls a tier by weight:
 |---|---|---|
 | `english` | the base mod's original WW2 name generator | `0` (off) |
 | `clean` | `data\bot_names_clean.txt` (currently 229 Chinese playful names) | `1` |
-| `nsfw` | `data\bot_names_nsfw.txt` (currently 103 Chinese NSFW names) | `1` |
+| `nsfw` | `data\bot_names_nsfw.txt` (currently 103 Chinese NSFW names) | `0` (off by default) |
 
 - Lists are one name per line and freely editable; blank lines, header lines, `12. name` numbering and duplicates
   are skipped.
@@ -132,7 +132,7 @@ Each newly created bot rolls a tier by weight:
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | weight of the base mod's original WW2 names (`0` = off) |
 | `BotNameWeightClean` | `1` | weight of `data\bot_names_clean.txt` |
-| `BotNameWeightNsfw` | `1` | weight of `data\bot_names_nsfw.txt` |
+| `BotNameWeightNsfw` | `0` | weight of `data\bot_names_nsfw.txt` (off by default) |
 | `BotNameMaxBytes` | `0` | max bytes per name, `0` = no limit. The base mod prepends `NamePrefix` (`"[BOT] "` = 6 bytes by default); `CreatePlayer` accepts up to 36 bytes in total (measured) |
 
 ### Chat commands

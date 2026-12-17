@@ -18,7 +18,7 @@ TONGA 独立插件：为 bot 提供**三档名字池**（原版 WW2 英文 / 中
 |---|---|---|
 | `english` | 基础 mod 自带的 WW2 英文名字生成器 | `0`（关闭） |
 | `clean` | `data\bot_names_clean.txt`（当前 229 条中文整活向名字） | `1` |
-| `nsfw` | `data\bot_names_nsfw.txt`（当前 103 条中文 NSFW 名字） | `1` |
+| `nsfw` | `data\bot_names_nsfw.txt`（当前 103 条中文 NSFW 名字） | `0`（默认关闭） |
 
 - 名单一行一个名字，可自由编辑；读取时跳过空行、表头（`===` / `游戏 Bot` / `整理` / `说明`）、`12. name` 编号和重复项。
 - 抽到的档位没有可用名字（名单为空或全部超过 `BotNameMaxBytes`）时，自动尝试另一份名单；仍没有则回退基础 mod 的英文名（该槽位记为 `false`）。
@@ -47,7 +47,7 @@ TONGA 独立插件：为 bot 提供**三档名字池**（原版 WW2 英文 / 中
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | 原版 WW2 英文名权重（`0` = 关闭） |
 | `BotNameWeightClean` | `1` | `data\bot_names_clean.txt` 权重 |
-| `BotNameWeightNsfw` | `1` | `data\bot_names_nsfw.txt` 权重 |
+| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭） |
 | `BotNameMaxBytes` | `0` | 单个名字最大字节数，`0` = 不限。基础 mod 会再拼 `NamePrefix`（默认 `"[BOT] "` 6 字节），`CreatePlayer` 实测最长 36 字节，故默认前缀下名字本体建议不超过 30 字节 |
 
 ## 聊天命令
@@ -61,7 +61,7 @@ TONGA 独立插件：为 bot 提供**三档名字池**（原版 WW2 英文 / 中
 
 ## 日志
 
-- `[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=1 | maxBytes=off`（启动）
+- `[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=0 | maxBytes=off`（启动）
 - `[ADDONS] Tonga-BotNames connected: queued 256 name slot(s)`（基础 mod 收到第一批）
 - 名单读取失败或两份名单都为空时打印 `[BotNames]` warning。
 

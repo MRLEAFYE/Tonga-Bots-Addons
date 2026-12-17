@@ -20,7 +20,7 @@ Each newly created bot picks a tier by weight:
 |---|---|---|
 | `english` | the base mod's built-in WW2 name generator | `0` (off) |
 | `clean` | `data\bot_names_clean.txt` (currently 229 Chinese playful names) | `1` |
-| `nsfw` | `data\bot_names_nsfw.txt` (currently 103 Chinese NSFW names) | `1` |
+| `nsfw` | `data\bot_names_nsfw.txt` (currently 103 Chinese NSFW names) | `0` (off by default) |
 
 - One name per line, freely editable. When reading, blank lines, headers (`===`, `游戏 Bot`, `整理`, `说明`),
   `12. name` numbering and duplicates are skipped.
@@ -54,7 +54,7 @@ Uninstall: remove the `Tonga-BotNames` line from `modlist.txt` and delete the fo
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | weight of the base mod's WW2 English names (`0` = off) |
 | `BotNameWeightClean` | `1` | weight of `data\bot_names_clean.txt` |
-| `BotNameWeightNsfw` | `1` | weight of `data\bot_names_nsfw.txt` |
+| `BotNameWeightNsfw` | `0` | weight of `data\bot_names_nsfw.txt` (off by default) |
 | `BotNameMaxBytes` | `0` | max bytes per name, `0` = no limit. The base mod prepends `NamePrefix` (`"[BOT] "` = 6 bytes by default); `CreatePlayer` accepts up to 36 bytes total (measured), so keeping names ≤ 30 bytes is safe with the default prefix |
 
 ## Chat commands
@@ -69,7 +69,7 @@ Uninstall: remove the `Tonga-BotNames` line from `modlist.txt` and delete the fo
 
 ## Logs
 
-- `[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=1 | maxBytes=off` (startup)
+- `[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=0 | maxBytes=off` (startup)
 - `[ADDONS] Tonga-BotNames connected: queued 256 name slot(s)` (base mod received its first batch)
 - `[BotNames]` warnings when a list cannot be read or both lists are empty.
 

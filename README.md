@@ -62,7 +62,7 @@
 生效时日志会出现（TONGA 日志在 `%APPDATA%\TONGA\logs\` 或服务器日志）：
 
 ```
-[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=1 | maxBytes=off
+[BotNames] loaded: clean=229 names, nsfw=103 names | weights english=0 clean=1 nsfw=0 | maxBytes=off
 [TankGuards] loaded: wreck after 3 bail(s)/600 s, driver lock 60 s, reserve=1 (humans>=2), 10 special pattern(s), poll 0.25 s
 [ADDONS] Tonga-BotNames connected: queued 256 name slot(s)
 [ADDONS] Tonga-TankGuards connected: 0 wreck(s), 0 driver lock(s), 10 special pattern(s), reserve=1, reserved=false
@@ -102,7 +102,7 @@
 |---|---|---|
 | `english` | 原版 Tonga-Bots 自带 WW2 英文名生成器 | `0`（关闭） |
 | `clean` | `data\bot_names_clean.txt`（当前 229 条，中文整活向） | `1` |
-| `nsfw` | `data\bot_names_nsfw.txt`（当前 103 条，中文 NSFW） | `1` |
+| `nsfw` | `data\bot_names_nsfw.txt`（当前 103 条，中文 NSFW） | `0`（默认关闭） |
 
 - 名单一行一个，可自由编辑；解析会跳过空行、表头说明、`12. name` 编号和重复项。
 - 如果抽到的档位名单为空 / 名字都超过字节上限，会自动尝试另一份名单；都不行则回退原版 WW2 名字（该槽位记为 `false`）。
@@ -120,7 +120,7 @@
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | 原版 WW2 英文名字的权重（0 = 关闭） |
 | `BotNameWeightClean` | `1` | `data\bot_names_clean.txt` 权重 |
-| `BotNameWeightNsfw` | `1` | `data\bot_names_nsfw.txt` 权重 |
+| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭） |
 | `BotNameMaxBytes` | `0` | 单名最大字节数，0 = 不限；注意基础 mod 会再加 `NamePrefix`（默认 `"[BOT] "` 6 字节），`CreatePlayer` 实测 36 字节上限 |
 
 ### 聊天命令
