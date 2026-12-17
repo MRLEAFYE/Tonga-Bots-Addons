@@ -217,5 +217,9 @@
 
 - 修改插件后，复制对应文件夹到 `plugins\`（保留其他两个），重启服务器/换图。
 - 调试日志关键行可直接 `Select-String` / `grep`：`[BotNames]`、`[TankGuards]`、`[TG-`、`[ADDONS]`。
-- 本仓库不含 `LICENSE` 文件；如需公开发布/分发，请按你的意愿补充许可证。
-- 本仓库内的 `dist/*.zip` 与对应文件夹内容一致（可直接发给朋友解压使用）。
+## 许可证
+
+- **原创部分**（两个插件、`Server/Addons.lua` 桥接、文档、`dist/` 打包）采用 [MIT](LICENSE)：可自由使用、修改、再分发，需保留版权与许可声明。
+- **上游衍生文件**（`Tonga-Bots-AddonsHook/` 里的 `BotNames.lua`、`Movement/Driving.lua`、`TankDeploys.lua` 是基于原版 Tonga-Bots 12-17 的完整文件修改版）**不受 MIT 覆盖**，按 MARNE / TONGA 上游条款使用。完整边界与上游链接见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 本仓库为非官方社区作品，不含游戏资产，与 EA / DICE / MARNE / TONGA 无关联、无背书。
+- 每个 zip 都自带 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`；`dist/*.zip` 与对应文件夹内容一致（可直接发给朋友解压使用）。

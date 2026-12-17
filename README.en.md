@@ -240,5 +240,15 @@ Every payload is a plain Lua table (strings / numbers / booleans / tables only),
 
 - After editing a plugin, copy its folder into `plugins\` (keep the other two) and restart the server / reload the map.
 - Useful log filters: `[BotNames]`, `[TankGuards]`, `[TG-`, `[ADDONS]`.
-- No `LICENSE` file is included; add one of your choice if you redistribute this repository.
-- The zips under `dist/` match the corresponding folders (ready to extract and hand out).
+## License
+
+- **Original work** (both plugins, the `Server/Addons.lua` bridge, documentation, `dist/` packaging) is licensed under
+  [MIT](LICENSE): free to use, modify and redistribute as long as the copyright and license notices are kept.
+- **Upstream-derived files** — `BotNames.lua`, `Movement/Driving.lua` and `TankDeploys.lua` in
+  `Tonga-Bots-AddonsHook/` are modified full files based on vanilla Tonga-Bots 12-17 and are **not** covered by MIT;
+  they remain under the MARNE / TONGA upstream terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the
+  full boundary and upstream links.
+- This is an unofficial community project; it contains no game assets and is not affiliated with or endorsed by
+  EA / DICE / MARNE / TONGA.
+- Every zip bundles `LICENSE` and `THIRD_PARTY_NOTICES.md`; the zips under `dist/` match the corresponding folders
+  (ready to extract and hand out).
