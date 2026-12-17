@@ -1,48 +1,67 @@
-# Tonga-Bots Addons Hook（覆盖补丁，不含完整 Tonga-Bots）
+# Tonga-Bots-AddonsHook（覆盖补丁，不含完整 Tonga-Bots）
 
-给**原版 Tonga-Bots** 加一层极薄的 `Server/Addons.lua` 钩子，让两个独立插件生效：
-`Tonga-BotNames` 与 `Tonga-TankGuards`。
+**简体中文** | [English](README.en.md)
+
+给**原版 Tonga-Bots（2026-12-17 快照）** 加一层极薄的 `Server\Addons.lua` 钩子，使本仓库两个独立插件
+`Tonga-BotNames` 与 `Tonga-TankGuards` 生效。
 
 - 基线：原版 `Tonga-Bots` 2026-12-17（`Tonga-Bots-main (1).zip` 快照，72 个 Lua）。
-- 不含任何旧 custom 玩法改动（俯冲/神风、坦克弹药脱战、lane 等都不在）。
-- 安装后 `plugin.json` 版本显示 `0.1.1-hooks`。
+- 只改 4 个文件 + `plugin.json`，**不包含任何玩法改动**（没有俯冲/神风、坦克弹药脱战、lane 等）。
+- 其余 68 个原版 Lua 一字未动（72 原版 + 新增 `Addons.lua` = 73 Lua）。
+- 安装后 `plugin.json` 为 `Name = "Tonga-Bots"`、`Version = "0.1.1-hooks"`。
+
+> ⚠️ 包内 3 个被覆盖的 Lua 是**基于原版 12-17 的完整文件**。不要套到旧版本或其它已被改动的 Tonga-Bots 分支上，
+> 否则会把这些文件里的其它差异一并覆盖掉。请先备份 `plugins\Tonga-Bots\`，并确认基础版本是原版 12-17。
+
+---
 
 ## 文件列表（覆盖到 `plugins\Tonga-Bots\`）
 
-| 路径 | 说明 |
-|---|---|
-| `Server/Addons.lua` | 新增：跨插件总线桥接（取名字批次 / 坦克保护状态 / 上报弃车） |
-| `Server/BotNames.lua` | 覆盖：`Generate()` 末尾接 `Addons.NextBotName()` |
-| `Server/Movement/Driving.lua` | 覆盖：选车/抢座/登船候选过滤 + 驾驶位锁等待 + 卡死弃车上报 |
-| `Server/TankDeploys.lua` | 覆盖：特殊/召唤坦克名单 + 有真人时坦克上限 `6 - ReserveVehicles` |
-| `plugin.json` | 覆盖：`Name = "Tonga-Bots"`、`Version = "0.1.1-hooks"` |
+| 路径 | 类型 | 改动说明 |
+|---|---|---|
+| `Server/Addons.lua` | 新增 | 跨插件总线桥接：名字批次队列 `NextBotName()`；坦克保护状态读取 `IsWreck / IsDriverLocked / IsSpecialTank / ArmourReserved / ReserveVehicles`；卡死弃车上报 `VehicleBailed()`。无插件时返回安全默认值。 |
+| `Server/BotNames.lua` | 覆盖 | 原版 WW2 生成器保持不变，`Generate()` 末尾改为 `return Addons.NextBotName() or english`。 |
+| `Server/Movement/Driving.lua` | 覆盖 | 选车/占座/登船/步行/瘫船候选过滤接入保护判断；卡死弃车处调 `Addons.VehicleBailed`；驾驶座无人抢座处若 `IsDriverLocked` 则等待 2 秒重试、不弃车。 |
+| `Server/TankDeploys.lua` | 覆盖 | `allowed()` 在原版 `NO_BOT` 列表上叠加 `Addons.IsSpecialTank`；`Wanted/Begin` 的坦克上限改走 `tanksOpenFor`：有真人时两队 bot 坦克合计上限 = `6 - Addons.ReserveVehicles()`（无插件时等于原版 3/队）。 |
+| `plugin.json` | 覆盖 | `Name = "Tonga-Bots"`、`Version = "0.1.1-hooks"`。 |
 
-其余原版文件（68 个 Lua）不动。
+（本说明文档 `README.md` 是额外文件，不参与运行。）
 
 ## 安装
 
-1. 备份你的 `plugins\Tonga-Bots` 文件夹（尤其如果它不是原版 12-17）。
-2. 把本压缩包里的 `Server` 文件夹和 `plugin.json` 拖进 `plugins\Tonga-Bots\`，提示同名文件时选择**替换/覆盖**。
-   （或把压缩包解压到任意目录，再将 `Server`、`plugin.json` 拖入同一目录。）
-3. 确认 `plugins\Tonga-Bots\Server\Addons.lua` 已存在，且 `plugins\Tonga-Bots\plugin.json` 的 `Version` 为
-   `0.1.1-hooks`。
-4. 两个插件 `Tonga-BotNames`、`Tonga-TankGuards` 放到 `plugins\` 并写入 `modlist.txt`。
+1. 备份整个 `plugins\Tonga-Bots\`。
+2. 把本目录的 `Server` 文件夹和 `plugin.json` 拖进 `plugins\Tonga-Bots\`，Windows 提示同名文件时选择**替换/覆盖**。
+   - 或者：把本目录内容直接解压覆盖到 `plugins\Tonga-Bots\`。
+3. 确认 `plugins\Tonga-Bots\Server\Addons.lua` 存在。
+4. 确认 `plugins\Tonga-Bots\plugin.json`：
 
-## 相对原版改了什么（仅钩子，无玩法改动）
+   ```json
+   {
+       "Name": "Tonga-Bots",
+       "Version": "0.1.1-hooks",
+       "ServerFiles": ["Server/init.lua"],
+       "ClientFiles": []
+   }
+   ```
+5. 把 `Tonga-BotNames`、`Tonga-TankGuards` 两个文件夹放进 `plugins\`，并把 `Tonga-Bots`、`Tonga-BotNames`、
+   `Tonga-TankGuards` 写入 `plugins\modlist.txt`。
 
-| 文件 | 改动 |
-|---|---|
-| `Server/Addons.lua`（新增） | 跨插件 `Events` 总线桥接：`NextBotName()` 消费 `TongaBotsAddon:BotNamesBatch` 队列；`IsWreck/IsDriverLocked/IsSpecialTank/ArmourReserved/ReserveVehicles` 读取 `TongaBotsAddon:TankGuards:State` 快照；`VehicleBailed()` 上报 `TongaBotsAddon:VehicleBailed`。无插件时全部返回原版默认（无名字批次 / 不拦截）。 |
-| `Server/BotNames.lua` | `Generate()` 末尾 `return Addons.NextBotName() or 英文名`。 |
-| `Server/Movement/Driving.lua` | 水上/占座/步行/登船/瘫船候选过滤加 `Addons.IsWreck / IsSpecialTank / ArmourReserved / IsDriverLocked`；卡死弃车处调 `Addons.VehicleBailed`；驾驶座无人抢座处若 `IsDriverLocked` 则等待 2 s 重试、不弃车。 |
-| `Server/TankDeploys.lua` | `allowed()` 加 `Addons.IsSpecialTank`（叠加在原版 `NO_BOT` 列表上）；`Wanted/Begin` 的坦克上限改走 `tanksOpenFor`：有真人时两队 bot 坦克合计上限 = `6 - Addons.ReserveVehicles()`（无插件时等于原版 3/队）。 |
-| `plugin.json` | `Name = "Tonga-Bots"`、`Version = "0.1.1-hooks"`。 |
+## 跨插件协议（钩子暴露的东西）
 
-## 注意
+所有载荷均为纯 Lua 表（字符串/数字/布尔/表），不传函数：
 
-- 这 3 个覆盖文件是基于 **原版 12-17** 的完整文件，**不要用于其它版本或已被改过的 Tonga-Bots**，否则会覆盖该版本
-  的其它改动。若你的 Tonga-Bots 版本较旧，请先从原版 12-17 更新再覆盖本补丁。
-- 若 `Tonga-Bots` 以后从上游更新，需要重新套用本补丁。
-- 撤回：用安装前的备份恢复 `plugins\Tonga-Bots` 即可。
-- 下局日志确认钩子生效：`[ADDONS] Tonga-BotNames connected`、`[ADDONS] Tonga-TankGuards connected`；
-  若失败会打印 `[ADDONS] Events:Dispatch unavailable ...`。
+| 事件 | 方向 | 载荷 | 说明 |
+|---|---|---|---|
+| `TongaBotsAddon:BotNamesBatch` | 插件 → 基础 | `{ names = { name\|false, ... }, at = t }` | 256 槽一批；基础积压 ≥64 槽时不接新批 |
+| `TongaBotsAddon:TankGuards:State` | 插件 → 基础 | `{ wrecked={[id]=true}, driverLocked={[id]=true}, specialPatterns={...}, reserveVehicles=N, reserveArmour=bool, at=t }` | 插件每 `PollSeconds` 广播一次，基础缓存最新快照 |
+| `TongaBotsAddon:VehicleBailed` | 基础 → 插件 | `{ id, type, x, y, z }` | 卡死弃车时上报 |
+
+依赖 TONGA 的 VU 风格 `Events:Dispatch(name, payload)` / `Events:Subscribe(name, fn)`。`Events:Dispatch` 出错时钩子
+会用 `pcall` 捕获并打印 `[ADDONS] Events:Dispatch unavailable ...`，然后停用附加功能，基础 bot 继续正常运行。
+
+## 验证、卸载与排错
+
+- 下局日志确认：`[ADDONS] Tonga-BotNames connected`、`[ADDONS] Tonga-TankGuards connected`。
+- 卸载：用安装前的备份恢复 `plugins\Tonga-Bots\`。只保留钩子而不装插件也安全（等同原版行为）。
+- Tonga-Bots 以后从上游更新时，需要基于新的上游文件重新套用这 4 处钩子（或等本仓库更新覆盖包）。
+- 若你的基础 Tonga-Bots 不是原版 12-17：请先从 `Tonga-Bots-main (1).zip` 更新，再套用本补丁。
