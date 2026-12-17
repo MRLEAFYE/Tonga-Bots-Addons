@@ -122,7 +122,7 @@
 |---|---|---|
 | `BotNameWeightEnglish` | `0` | 原版 WW2 英文名字的权重（0 = 关闭） |
 | `BotNameWeightClean` | `1` | `data\bot_names_clean.txt` 权重 |
-| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭，请继续保持关闭——调大后举报邮件会比你击杀数涨得还快，后果自负） |
+| `BotNameWeightNsfw` | `0` | `data\bot_names_nsfw.txt` 权重（默认关闭，请继续保持关闭——调大后坤坤会变小，后果自负） |
 | `BotNameMaxBytes` | `0` | 单名最大字节数，0 = 不限；注意基础 mod 会再加 `NamePrefix`（默认 `"[BOT] "` 6 字节），`CreatePlayer` 实测 36 字节上限 |
 
 ### 聊天命令
